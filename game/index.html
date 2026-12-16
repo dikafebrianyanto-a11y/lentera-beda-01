@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lentera Beda — Ekspedisi Nusantara</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>LENTERA BEDA</h1>
+        <p>Ekspedisi Nusantara · cari yang beda, nyalakan kotanya</p>
+      </div>
+    </div>
+    <div class="wallet" aria-label="Dompet ekspedisi">
+      <div class="pill gold"><span class="coin"></span><b id="coins">0</b><small>koin</small></div>
+      <div class="pill"><span class="star-ico">★</span><b id="stars">0/36</b><small>bintang</small></div>
+      <div class="pill"><span class="gem-ico">◆</span><b id="rank">Penjelajah</b><small>gelar</small></div>
+      <button id="muteBtn" class="icon-btn" title="Suara (M)">♪</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <!-- ======== LAYAR PETA KAMPANYE ======== -->
+    <section id="mapScreen" class="screen">
+      <div class="map-wrap">
+        <div class="map-head">
+          <div>
+            <h2>Peta Ekspedisi</h2>
+            <p id="mapSub">12 kota, 84 perbedaan. Selesaikan kota untuk membuka rute berikutnya.</p>
+          </div>
+          <div class="map-actions">
+            <button id="dailyBtn" class="btn accent">☀ Tantangan Kilat</button>
+            <button id="howBtn" class="btn">? Cara Main</button>
+          </div>
+        </div>
+        <canvas id="mapCanvas" width="920" height="430"></canvas>
+        <div id="cityCards"></div>
+      </div>
+      <aside class="side-panel">
+        <h3>🛠 Toko Lentera</h3>
+        <p class="side-note">Koin dari tiap temuan. Upgrade permanen untuk semua kota.</p>
+        <div id="shopList"></div>
+        <h3 class="mt">🏆 Pencapaian</h3>
+        <div id="achList"></div>
+        <h3 class="mt">📜 Catatan Ekspedisi</h3>
+        <div id="logList" class="log-list"></div>
+      </aside>
+    </section>
+
+    <!-- ======== LAYAR BERMAIN ======== -->
+    <section id="playScreen" class="screen hidden">
+      <div id="hud">
+        <button id="backBtn" class="btn small">← Peta</button>
+        <div class="hud-city">
+          <b id="cityName">Kota</b>
+          <small id="cityMeta">Level 1 · 5 perbedaan</small>
+        </div>
+        <div id="remainBox">
+          <span>SISA PERBEDAAN</span>
+          <b id="remainNum">5</b>
+          <div id="remainDots"></div>
+        </div>
+        <div class="hud-meter">
+          <div class="meter-label"><span>⏱ Waktu</span><b id="timeText">2:00</b></div>
+          <div class="meter"><div id="timeBar"></div></div>
+          <div class="meter-label"><span>🔥 Combo</span><b id="comboText">×1</b></div>
+          <div class="meter combo"><div id="comboBar"></div></div>
+        </div>
+        <div id="hearts" title="Nyawa"></div>
+        <div class="hud-score">
+          <small>SKOR</small>
+          <b id="scoreNum">0</b>
+        </div>
+      </div>
+
+      <div id="panels">
+        <figure class="panel">
+          <figcaption><span class="tag asli">GAMBAR ASLI</span><span class="panel-hint">klik yang beda di panel mana pun</span></figcaption>
+          <div class="canvas-holder">
+            <canvas id="leftCanvas" width="640" height="480"></canvas>
+            <div class="fx-layer" id="leftFx"></div>
+          </div>
+        </figure>
+        <div id="versus" aria-hidden="true"><span>VS</span></div>
+        <figure class="panel">
+          <figcaption><span class="tag cermin">GAMBAR CERMIN</span><span class="panel-hint" id="foundHint">0 ditemukan</span></figcaption>
+          <div class="canvas-holder">
+            <canvas id="rightCanvas" width="640" height="480"></canvas>
+            <div class="fx-layer" id="rightFx"></div>
+          </div>
+        </figure>
+      </div>
+
+      <div id="toolbar">
+        <button id="hintBtn" class="btn accent">💡 Petunjuk <span id="hintCost" class="cost">15 koin</span> <kbd>H</kbd></button>
+        <button id="lensBtn" class="btn">🔍 Lensa Zoom <kbd>Z</kbd></button>
+        <button id="shuffleBtn" class="btn">🎲 Acak Ulang <span class="cost">10 koin</span></button>
+        <div class="toolbar-keys">Gerak bidik <kbd>←↑↓→</kbd> · Tandai <kbd>Enter</kbd> · Jeda <kbd>P</kbd></div>
+        <button id="pauseBtn" class="btn">⏸ Jeda</button>
+      </div>
+      <div id="toast" class="hidden"></div>
+    </section>
+  </main>
+
+  <footer id="footbar">
+    <span>Mouse + keyboard · tanpa jaringan · progres tersimpan di peramban</span>
+    <span id="footProgress"></span>
+  </footer>
+</div>
+
+<div id="modalBackdrop" class="hidden">
+  <div id="modalCard" role="dialog" aria-modal="true">
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
